@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rindu Institute of Technology – Engineer Your Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0b1437;--navy2:#13204f;--navy3:#1e2f6e;
+  --gold:#c8953a;--gold2:#e8b057;--gold3:#f5d08a;
+  --red:#a01818;--white:#ffffff;--off:#f7f5f0;
+  --text:#1a1a2e;--muted:#6b7280;--border:#e8e2d5;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+
+/* ── FAKE IMAGE SYSTEM ── */
+.img-box{width:100%;height:100%;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.img-box .scene{position:absolute;inset:0}
+.img-box .label{position:relative;z-index:2;text-align:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.img-box .label .icon{font-size:40px;display:block;margin-bottom:6px}
+.img-box .label span{font-size:13px;font-weight:600;letter-spacing:.5px;opacity:.9}
+
+.scene-campus{background:linear-gradient(160deg,#1a3a6e 0%,#2d6a4f 40%,#1b4332 70%,#0b1437 100%)}
+.scene-campus::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 200px 60px at 30% 60%,rgba(255,255,255,.12) 0%,transparent 70%),radial-gradient(ellipse 120px 40px at 65% 40%,rgba(255,255,255,.10) 0%,transparent 70%),radial-gradient(ellipse 80px 30px at 80% 65%,rgba(255,255,255,.08) 0%,transparent 70%)}
+.scene-campus::after{content:'';position:absolute;bottom:0;left:0;right:0;height:45%;background:linear-gradient(0deg,#1b4332 0%,transparent 100%);clip-path:polygon(0 40%,8% 20%,15% 35%,22% 10%,30% 30%,38% 5%,46% 25%,54% 8%,62% 28%,70% 12%,78% 32%,86% 15%,94% 28%,100% 10%,100% 100%,0 100%)}
+.scene-students{background:linear-gradient(135deg,#f8f4e8 0%,#e8d5a3 30%,#c8a96e 60%,#8b6914 100%)}
+.scene-students::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 300px at 50% 30%,rgba(255,220,100,.25) 0%,transparent 70%),linear-gradient(180deg,rgba(11,20,55,.2) 0%,transparent 50%)}
+.scene-students::after{content:'';position:absolute;bottom:0;left:0;right:0;height:55%;background:linear-gradient(0deg,rgba(139,105,20,.8) 0%,transparent 100%)}
+.scene-lab{background:linear-gradient(135deg,#0a0a2e 0%,#0d1b4b 30%,#0a3060 60%,#041525 100%)}
+.scene-lab::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 150px at 25% 50%,rgba(0,180,255,.18) 0%,transparent 60%),radial-gradient(circle 100px at 70% 35%,rgba(0,255,200,.12) 0%,transparent 50%),radial-gradient(circle 80px at 55% 70%,rgba(100,0,255,.15) 0%,transparent 50%)}
+.scene-lab::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 38px,rgba(0,150,255,.04) 38px,rgba(0,150,255,.04) 40px),repeating-linear-gradient(90deg,transparent,transparent 38px,rgba(0,150,255,.04) 38px,rgba(0,150,255,.04) 40px)}
+.scene-cyber{background:linear-gradient(135deg,#040d1a 0%,#0a1628 40%,#001a0d 80%,#000a00 100%)}
+.scene-cyber::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 200px at 40% 40%,rgba(0,255,100,.12) 0%,transparent 60%),radial-gradient(circle 150px at 75% 60%,rgba(0,200,80,.08) 0%,transparent 50%)}
+.scene-cyber::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 6px,rgba(0,255,70,.03) 6px,rgba(0,255,70,.03) 7px),repeating-linear-gradient(0deg,transparent,transparent 14px,rgba(0,255,70,.03) 14px,rgba(0,255,70,.03) 15px)}
+.scene-building{background:linear-gradient(160deg,#87CEEB 0%,#5BA3D0 30%,#3d85c8 50%,#e8e0d0 50%,#d4c9b0 100%)}
+.scene-building::before{content:'';position:absolute;bottom:0;left:10%;width:80%;height:65%;background:linear-gradient(180deg,#f5f0e8 0%,#e8e0d0 100%);clip-path:polygon(0 100%,0 30%,5% 30%,5% 10%,10% 10%,10% 0%,20% 0%,20% 10%,25% 10%,25% 30%,75% 30%,75% 10%,80% 10%,80% 0%,90% 0%,90% 10%,95% 10%,95% 30%,100% 30%,100% 100%)}
+.scene-building::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 400px 100px at 50% 48%,rgba(255,255,255,.3) 0%,transparent 60%)}
+.scene-campuslife{background:linear-gradient(135deg,#2d6a4f 0%,#52b788 40%,#74c69d 70%,#b7e4c7 100%)}
+.scene-campuslife::before{content:'';position:absolute;top:0;left:0;right:0;height:45%;background:linear-gradient(180deg,#87CEEB 0%,#b0d9f5 100%)}
+.scene-campuslife::after{content:'';position:absolute;inset:0;background:radial-gradient(circle 80px at 20% 70%,rgba(255,220,50,.2) 0%,transparent 50%),radial-gradient(circle 60px at 75% 75%,rgba(255,220,50,.15) 0%,transparent 50%)}
+.scene-dept-cyber{background:linear-gradient(135deg,#000d1a 0%,#001433 40%,#002244 70%,#001a0d 100%)}
+.scene-dept-cyber::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 180px at 50% 45%,rgba(0,200,100,.15) 0%,transparent 60%),radial-gradient(circle 80px at 20% 30%,rgba(0,100,255,.12) 0%,transparent 40%),radial-gradient(circle 60px at 80% 70%,rgba(0,255,150,.10) 0%,transparent 40%)}
+.scene-dept-cyber::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 5px,rgba(0,255,80,.04) 5px,rgba(0,255,80,.04) 6px)}
+.scene-dept-ai{background:linear-gradient(135deg,#0d0221 0%,#1a0545 40%,#2d0f6e 70%,#0d1a4a 100%)}
+.scene-dept-ai::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 150px at 50% 40%,rgba(180,0,255,.2) 0%,transparent 55%),radial-gradient(circle 100px at 20% 60%,rgba(0,150,255,.15) 0%,transparent 50%),radial-gradient(circle 80px at 80% 30%,rgba(255,100,200,.12) 0%,transparent 45%)}
+.scene-dept-ai::after{content:'';position:absolute;inset:0;background:radial-gradient(circle 20px at 35% 35%,rgba(255,255,255,.6) 0%,transparent 50%),radial-gradient(circle 15px at 65% 55%,rgba(200,150,255,.7) 0%,transparent 50%),radial-gradient(circle 12px at 50% 70%,rgba(100,200,255,.6) 0%,transparent 50%),radial-gradient(circle 10px at 25% 55%,rgba(255,200,255,.5) 0%,transparent 50%),radial-gradient(circle 10px at 75% 40%,rgba(150,255,200,.5) 0%,transparent 50%)}
+.scene-dept-cse{background:linear-gradient(135deg,#0f1923 0%,#1a2e3d 40%,#0d3359 70%,#051825 100%)}
+.scene-dept-cse::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 120px at 50% 45%,rgba(0,180,255,.18) 0%,transparent 55%),radial-gradient(circle 60px at 75% 25%,rgba(0,255,200,.10) 0%,transparent 40%)}
+.scene-dept-cse::after{content:'';position:absolute;bottom:15%;left:50%;transform:translateX(-50%);width:60%;height:35%;background:rgba(255,255,255,.06);border-radius:4px;border:1px solid rgba(0,180,255,.3)}
+.scene-dept-ece{background:linear-gradient(135deg,#1a0a00 0%,#3d1a00 40%,#6b2d00 70%,#8b4513 100%)}
+.scene-dept-ece::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 150px at 50% 45%,rgba(255,140,0,.2) 0%,transparent 55%),radial-gradient(circle 80px at 25% 35%,rgba(255,200,0,.12) 0%,transparent 45%),radial-gradient(circle 60px at 75% 65%,rgba(255,100,0,.15) 0%,transparent 40%)}
+.scene-dept-ece::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 15px,rgba(255,140,0,.04) 15px,rgba(255,140,0,.04) 16px)}
+.scene-dept-eee{background:linear-gradient(135deg,#0a1a0a 0%,#0d2b0d 40%,#1a4a00 70%,#2d5a1b 100%)}
+.scene-dept-eee::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 180px at 50% 40%,rgba(100,255,0,.15) 0%,transparent 55%),radial-gradient(circle 100px at 20% 60%,rgba(200,255,0,.10) 0%,transparent 45%),radial-gradient(circle 80px at 80% 30%,rgba(0,255,100,.12) 0%,transparent 40%)}
+.scene-dept-data{background:linear-gradient(135deg,#0a0514 0%,#150a2e 40%,#1a0d45 70%,#0d0a2d 100%)}
+.scene-dept-data::before{content:'';position:absolute;bottom:20%;left:50%;transform:translateX(-50%);width:75%;height:45%;background:linear-gradient(180deg,transparent 0%,rgba(150,80,255,.08) 100%);clip-path:polygon(0 100%,5% 60%,15% 80%,25% 30%,35% 55%,45% 10%,55% 40%,65% 20%,75% 50%,85% 15%,95% 45%,100% 25%,100% 100%)}
+.scene-dept-data::after{content:'';position:absolute;inset:0;background:radial-gradient(circle 120px at 45% 50%,rgba(180,100,255,.18) 0%,transparent 55%),radial-gradient(circle 80px at 75% 35%,rgba(0,200,255,.12) 0%,transparent 45%)}
+.scene-chair{background:linear-gradient(160deg,#1a0a2e 0%,#2d1060 40%,#1a2060 70%,#0a0a1a 100%)}
+.scene-chair::before{content:'';position:absolute;top:0;left:0;right:0;height:40%;background:radial-gradient(ellipse 200px 120px at 50% 20%,rgba(200,149,58,.25) 0%,transparent 70%)}
+.scene-chair::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(0deg,rgba(11,6,30,.8) 0%,transparent 100%)}
+.scene-techfest{background:linear-gradient(135deg,#0a0018 0%,#1a0035 30%,#2d0060 55%,#1a1000 80%,#0a0018 100%)}
+.scene-techfest::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 200px at 30% 40%,rgba(255,100,200,.2) 0%,transparent 55%),radial-gradient(circle 180px at 70% 50%,rgba(100,100,255,.18) 0%,transparent 55%),radial-gradient(circle 120px at 50% 25%,rgba(255,200,0,.15) 0%,transparent 50%)}
+.scene-techfest::after{content:'';position:absolute;inset:0;background:radial-gradient(circle 15px at 20% 30%,rgba(255,255,0,.8) 0%,transparent 50%),radial-gradient(circle 12px at 45% 20%,rgba(255,0,200,.7) 0%,transparent 50%),radial-gradient(circle 10px at 70% 35%,rgba(0,200,255,.7) 0%,transparent 50%),radial-gradient(circle 8px at 85% 25%,rgba(255,150,0,.6) 0%,transparent 50%),radial-gradient(circle 8px at 15% 65%,rgba(200,255,0,.6) 0%,transparent 50%)}
+.scene-workshop{background:linear-gradient(135deg,#0d1520 0%,#1a2535 40%,#253545 70%,#0d1a2a 100%)}
+.scene-workshop::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 300px 150px at 50% 60%,rgba(255,200,50,.12) 0%,transparent 60%),radial-gradient(circle 100px at 25% 30%,rgba(0,150,255,.12) 0%,transparent 45%)}
+.scene-workshop::after{content:'';position:absolute;bottom:25%;left:15%;width:70%;height:8px;background:linear-gradient(90deg,rgba(255,200,50,.4),rgba(0,150,255,.4));border-radius:4px}
+.scene-grant{background:linear-gradient(135deg,#08121e 0%,#0f1f35 40%,#1a2d4a 70%,#0a1525 100%)}
+.scene-grant::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 160px at 50% 45%,rgba(200,149,58,.2) 0%,transparent 55%),radial-gradient(circle 80px at 25% 30%,rgba(200,149,58,.12) 0%,transparent 45%)}
+.scene-grant::after{content:'';position:absolute;bottom:20%;left:50%;transform:translateX(-50%);width:50%;height:40%;background:rgba(200,149,58,.08);border:1px solid rgba(200,149,58,.25);border-radius:8px}
+.scene-sports{background:linear-gradient(160deg,#87CEEB 0%,#5BA3D0 25%,#2d6a4f 45%,#1b5e35 70%,#0d3520 100%)}
+.scene-sports::before{content:'';position:absolute;top:0;left:0;right:0;height:42%;background:linear-gradient(180deg,#87CEEB 0%,#a8d8ea 100%)}
+.scene-sports::after{content:'';position:absolute;bottom:0;left:0;right:0;height:55%;background:linear-gradient(0deg,#1b5e35 0%,#2d8a4f 50%,transparent 100%)}
+.scene-cultural{background:linear-gradient(135deg,#2d0045 0%,#4a0070 30%,#6b1a00 60%,#8b4500 100%)}
+.scene-cultural::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 180px at 50% 45%,rgba(255,150,0,.22) 0%,transparent 55%),radial-gradient(circle 100px at 20% 40%,rgba(255,50,150,.15) 0%,transparent 45%),radial-gradient(circle 80px at 80% 40%,rgba(150,0,255,.15) 0%,transparent 45%)}
+.scene-cultural::after{content:'';position:absolute;top:25%;left:50%;transform:translateX(-50%);width:5px;height:50%;background:linear-gradient(180deg,rgba(255,150,0,.8),rgba(255,200,0,.4));border-radius:2px;box-shadow:-40px 5px 0 rgba(255,50,150,.5),40px -5px 0 rgba(150,0,255,.5)}
+.scene-innovation{background:linear-gradient(135deg,#001225 0%,#001e3c 40%,#002d5c 70%,#001020 100%)}
+.scene-innovation::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 160px at 50% 40%,rgba(0,200,255,.18) 0%,transparent 55%),radial-gradient(circle 80px at 25% 55%,rgba(0,255,200,.12) 0%,transparent 45%),radial-gradient(circle 60px at 80% 30%,rgba(100,100,255,.12) 0%,transparent 40%)}
+.scene-innovation::after{content:'';position:absolute;inset:0;background:radial-gradient(circle 10px at 40% 35%,rgba(255,255,255,.7) 0%,transparent 50%),radial-gradient(circle 8px at 60% 50%,rgba(0,255,200,.6) 0%,transparent 50%),radial-gradient(circle 6px at 30% 65%,rgba(100,200,255,.6) 0%,transparent 50%),radial-gradient(circle 6px at 70% 25%,rgba(255,200,100,.5) 0%,transparent 50%)}
+.scene-library{background:linear-gradient(135deg,#1a0d00 0%,#2d1a00 40%,#4a2d00 70%,#3d2000 100%)}
+.scene-library::before{content:'';position:absolute;bottom:10%;left:5%;width:90%;height:60%;background:repeating-linear-gradient(90deg,rgba(255,200,100,.12) 0px,rgba(255,200,100,.12) 18px,rgba(255,150,50,.08) 18px,rgba(255,150,50,.08) 22px,rgba(200,100,0,.10) 22px,rgba(200,100,0,.10) 38px,rgba(255,180,80,.08) 38px,rgba(255,180,80,.08) 42px)}
+.scene-library::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 300px 200px at 50% 60%,rgba(255,200,80,.15) 0%,transparent 60%)}
+.scene-cafeteria{background:linear-gradient(135deg,#1a0500 0%,#2d0d00 40%,#5c2600 70%,#8b4513 100%)}
+.scene-cafeteria::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 200px at 50% 50%,rgba(255,180,50,.2) 0%,transparent 55%),radial-gradient(circle 100px at 25% 40%,rgba(255,100,0,.15) 0%,transparent 45%)}
+.scene-cafeteria::after{content:'';position:absolute;bottom:15%;left:50%;transform:translateX(-50%);width:60%;height:3px;background:linear-gradient(90deg,transparent,rgba(255,200,80,.5),transparent)}
+.scene-hostel{background:linear-gradient(160deg,#87CEEB 0%,#6ab0d4 20%,#e8e0d0 45%,#d4cbb8 100%)}
+.scene-hostel::before{content:'';position:absolute;bottom:0;left:5%;width:90%;height:65%;background:linear-gradient(180deg,#f0ebe0 0%,#d4cbb8 100%);clip-path:polygon(0 100%,0 20%,12% 20%,12% 5%,22% 5%,22% 20%,35% 20%,35% 5%,45% 5%,45% 20%,55% 20%,55% 5%,65% 5%,65% 20%,78% 20%,78% 5%,88% 5%,88% 20%,100% 20%,100% 100%)}
+.scene-hostel::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 350px 80px at 50% 44%,rgba(255,255,255,.25) 0%,transparent 60%)}
+
+/* ── ANNOUNCE BAR ── */
+.announce-bar{background:var(--red);padding:9px 0;overflow:hidden;position:relative;z-index:200}
+.announce-track{display:flex;white-space:nowrap;animation:marquee 35s linear infinite}
+.announce-item{padding:0 40px;font-size:12.5px;font-weight:500;color:#fff;letter-spacing:.4px;flex-shrink:0}
+.announce-item span{color:var(--gold3);margin-right:8px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── NAVBAR ── */
+.navbar{position:sticky;top:0;z-index:150;background:rgba(11,20,55,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,149,58,.2)}
+.nav-top{display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:72px;max-width:1400px;margin:0 auto;gap:12px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-mark{width:50px;height:50px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark svg{width:28px;height:28px;fill:var(--navy)}
+.logo-info .name{font-family:'Playfair Display',serif;font-size:15.5px;font-weight:700;color:#fff;line-height:1.1}
+.logo-info .tag{font-size:9.5px;color:var(--gold2);letter-spacing:2.5px;text-transform:uppercase;margin-top:2px}
+.nav-search{display:flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:0 14px;gap:8px;height:38px}
+.nav-search input{background:none;border:none;outline:none;color:#fff;font-size:13px;width:180px;font-family:'Plus Jakarta Sans',sans-serif}
+.nav-search input::placeholder{color:rgba(255,255,255,.4)}
+.nav-search svg{width:15px;height:15px;stroke:rgba(255,255,255,.4);fill:none;stroke-width:2;flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{padding:8px 13px;font-size:13px;font-weight:500;color:rgba(255,255,255,.78);border-radius:7px;transition:all .2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-apply{background:var(--gold);color:var(--navy)!important;padding:9px 20px!important;border-radius:8px;font-weight:700!important;margin-left:8px;transition:all .25s!important}
+.nav-apply:hover{background:var(--gold2)!important;transform:translateY(-1px);box-shadow:0 6px 18px rgba(200,149,58,.4)!important}
+
+/* ── HAMBURGER ── */
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:8px;cursor:pointer;border-radius:8px;transition:.2s}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+.hamburger:hover{background:rgba(255,255,255,.08)}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* Mobile nav drawer */
+.mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;bottom:0;background:rgba(11,20,55,.98);backdrop-filter:blur(20px);z-index:140;flex-direction:column;padding:24px 5%;gap:8px;overflow-y:auto;transform:translateX(100%);transition:transform .3s ease}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav a{padding:14px 18px;font-size:16px;font-weight:500;color:rgba(255,255,255,.8);border-radius:10px;border:1px solid rgba(255,255,255,.06);transition:.2s}
+.mobile-nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.mobile-nav .m-apply{background:var(--gold);color:var(--navy)!important;font-weight:700!important;border:none;text-align:center;margin-top:8px}
+
+/* ── HERO ── */
+.hero{position:relative;height:92vh;min-height:600px;overflow:hidden}
+.slides{width:100%;height:100%;position:relative}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;z-index:0}
+.slide.active{opacity:1;z-index:1}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(11,20,55,.85) 0%,rgba(11,20,55,.5) 50%,rgba(11,20,55,.2) 100%)}
+.hero-content{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;padding:0 7%;max-width:780px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,149,58,.15);border:1px solid rgba(200,149,58,.4);padding:6px 16px;border-radius:50px;margin-bottom:28px;width:fit-content}
+.hero-badge-dot{width:7px;height:7px;background:var(--gold2);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero-badge p{font-size:11.5px;color:var(--gold2);font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.hero h1{font-size:clamp(36px,5.5vw,76px);color:#fff;font-weight:900;line-height:1.03;margin-bottom:20px}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero-sub{font-size:clamp(14px,1.6vw,18px);color:rgba(255,255,255,.65);line-height:1.75;margin-bottom:40px;font-weight:300;max-width:560px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--navy);padding:14px 32px;border-radius:9px;font-weight:700;font-size:15px;border:none;transition:all .25s;display:inline-flex;align-items:center;gap:8px;position:relative;overflow:hidden}
+.btn-gold::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:.25s}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,149,58,.4)}
+.btn-gold:active{transform:translateY(0);box-shadow:none}
+.btn-ghost{background:transparent;color:#fff;padding:14px 32px;border-radius:9px;font-weight:500;font-size:15px;border:1.5px solid rgba(255,255,255,.35);transition:all .25s}
+.btn-ghost:hover{border-color:var(--gold2);color:var(--gold2);background:rgba(200,149,58,.06)}
+.hero-indicators{position:absolute;bottom:32px;left:7%;z-index:6;display:flex;gap:8px}
+.indicator{width:28px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);cursor:pointer;transition:all .3s;border:none}
+.indicator.active{background:var(--gold2);width:48px}
+.hero-arrow{position:absolute;top:50%;z-index:6;transform:translateY(-50%);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);color:#fff;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:all .2s}
+.hero-arrow:hover{background:var(--gold);border-color:var(--gold)}
+.arrow-prev{left:28px}.arrow-next{right:28px}
+
+/* ── STATS STRIP ── */
+.stats-strip{background:var(--navy);padding:0}
+.stats-strip-inner{display:grid;grid-template-columns:repeat(4,1fr);max-width:1400px;margin:0 auto;border-left:1px solid rgba(255,255,255,.06)}
+.stat-item{padding:32px 24px;text-align:center;border-right:1px solid rgba(255,255,255,.06)}
+.stat-num{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:var(--gold2);line-height:1}
+.stat-plus{color:var(--gold3);font-size:28px}
+.stat-label{font-size:12px;color:rgba(255,255,255,.45);margin-top:6px;letter-spacing:.5px;text-transform:uppercase}
+
+/* ── SECTION BASE ── */
+.section{padding:90px 5%}
+.section-inner{max-width:1300px;margin:0 auto}
+.sec-label{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-label::before{content:'';width:30px;height:3px;background:var(--gold);border-radius:2px}
+.sec-label span{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase}
+.sec-title{font-size:clamp(28px,3.5vw,50px);color:var(--navy);line-height:1.1;margin-bottom:14px;font-weight:700}
+.sec-sub{font-size:15.5px;color:var(--muted);line-height:1.75;max-width:580px}
+.sec-title.white{color:#fff}.sec-sub.white{color:rgba(255,255,255,.55)}
+.sec-label.white::before{background:var(--gold2)}.sec-label.white span{color:var(--gold2)}
+
+/* ── ABOUT ── */
+.about-bg{background:var(--off)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:64px}
+.about-imgs{position:relative;padding-bottom:48px;padding-right:48px}
+.about-img1{border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(11,20,55,.15);height:360px}
+.about-img2{position:absolute;bottom:0;right:0;width:200px;height:160px;border-radius:16px;overflow:hidden;border:4px solid #fff;box-shadow:0 12px 36px rgba(11,20,55,.2)}
+.about-badge{position:absolute;top:24px;left:-20px;background:var(--gold);border-radius:14px;padding:18px 20px;text-align:center;box-shadow:0 8px 24px rgba(200,149,58,.35);z-index:3}
+.about-badge .nb{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--navy);line-height:1}
+.about-badge .nt{font-size:10px;font-weight:700;color:var(--navy);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+.vision-mission{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.vm-card{background:var(--white);border-radius:14px;padding:20px;border-left:4px solid var(--gold)}
+.vm-card h4{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.vm-card p{font-size:13px;color:var(--muted);line-height:1.65}
+.accred-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.accred-badge{background:var(--navy);color:var(--gold2);padding:7px 16px;border-radius:7px;font-size:12px;font-weight:700;letter-spacing:.5px}
+.about-para{font-size:15px;line-height:1.8;color:var(--muted);margin-bottom:14px}
+
+/* ── DEPARTMENTS ── */
+.dept-bg{background:var(--navy)}
+.dept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.dept-card{background:rgba(255,255,255,.04);border:1px solid rgba(200,149,58,.12);border-radius:18px;padding:32px 26px;transition:all .3s;position:relative;overflow:hidden;cursor:pointer}
+.dept-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,149,58,.07),transparent 60%);opacity:0;transition:.3s}
+.dept-card:hover{border-color:rgba(200,149,58,.45);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.dept-card:hover::after{opacity:1}
+.dept-img{width:100%;height:160px;border-radius:12px;overflow:hidden;margin-bottom:20px}
+.dept-card h3{font-size:16.5px;color:#fff;margin-bottom:7px;font-weight:600}
+.dept-card p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.65}
+.dept-link{display:inline-flex;align-items:center;gap:5px;margin-top:16px;font-size:12.5px;font-weight:600;color:var(--gold2)}
+.dept-link svg{width:14px;height:14px;stroke:var(--gold2);fill:none;stroke-width:2;transition:transform .2s}
+.dept-card:hover .dept-link svg{transform:translateX(4px)}
+
+/* ── CHAIRMAN ── */
+.chair-bg{background:linear-gradient(150deg,var(--navy2) 0%,var(--navy) 100%)}
+.chair-inner{display:grid;grid-template-columns:360px 1fr;gap:72px;align-items:center;margin-top:52px}
+.chair-photo-wrap{position:relative}
+.chair-photo{border-radius:24px;overflow:hidden;border:3px solid var(--gold);height:440px}
+.chair-tag-ribbon{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:9px 24px;border-radius:50px;white-space:nowrap;box-shadow:0 6px 20px rgba(200,149,58,.4)}
+.chair-name{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,54px);font-weight:700;color:#fff;line-height:1.05;margin-bottom:10px}
+.chair-pos{font-size:16px;color:var(--gold2);margin-bottom:8px;font-weight:500}
+.chair-deg{display:inline-flex;align-items:center;gap:8px;background:rgba(200,149,58,.1);border:1px solid rgba(200,149,58,.3);padding:7px 18px;border-radius:50px;margin:14px 0 24px}
+.chair-deg span{font-size:13px;color:var(--gold2);font-weight:500}
+.chair-quote{font-size:16px;line-height:1.85;color:rgba(255,255,255,.65);font-style:italic;border-left:3px solid var(--gold);padding-left:22px;margin-bottom:32px}
+.chair-contacts{display:flex;flex-wrap:wrap;gap:12px}
+.cchip{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:10px 16px;transition:.2s}
+.cchip:hover{border-color:var(--gold2);background:rgba(200,149,58,.08)}
+.cchip-icon{font-size:15px;flex-shrink:0}
+.cchip span{font-size:13px;color:rgba(255,255,255,.7);font-weight:500}
+
+/* ── PLACEMENTS ── */
+.place-bg{background:var(--off)}
+.place-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:52px 0 56px}
+.pstat{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:32px 20px;text-align:center;border-top:4px solid var(--gold)}
+.pstat-num{font-family:'Playfair Display',serif;font-size:42px;font-weight:700;color:var(--navy);line-height:1}
+.pstat-label{font-size:12px;color:var(--muted);margin-top:7px;letter-spacing:.4px}
+.recruiter-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:20px}
+.recruiter-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.recruiter-chip{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px 10px;text-align:center;font-size:13px;font-weight:700;color:var(--navy);transition:.2s;cursor:pointer}
+.recruiter-chip:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);box-shadow:0 4px 14px rgba(200,149,58,.2)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.testi-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:26px;position:relative;transition:.25s}
+.testi-card:hover{box-shadow:0 8px 28px rgba(11,20,55,.1);transform:translateY(-3px)}
+.testi-card::before{content:'"';font-family:'Playfair Display',serif;font-size:72px;color:var(--gold);opacity:.15;position:absolute;top:12px;left:20px;line-height:1}
+.testi-text{font-size:14px;line-height:1.75;color:var(--muted);margin-bottom:20px;position:relative;z-index:1}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-av-init{width:42px;height:42px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--gold2);flex-shrink:0}
+.testi-info .tname{font-size:14px;font-weight:700;color:var(--navy)}
+.testi-info .tcomp{font-size:12px;color:var(--muted)}
+.testimonials{margin-top:52px}
+
+/* ── NEWS ── */
+.news-bg{background:var(--navy)}
+.news-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;margin-top:52px}
+.news-card{border-radius:16px;overflow:hidden;cursor:pointer;transition:.3s}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.news-img{width:100%;height:220px;overflow:hidden;position:relative}
+.news-img-small{height:150px!important}
+.news-body{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-top:none;padding:18px;transition:.3s}
+.news-card:hover .news-body{background:rgba(255,255,255,.07)}
+.news-cat{font-size:10px;font-weight:700;color:var(--gold2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}
+.news-title{font-size:15px;color:#fff;font-weight:600;line-height:1.45;margin-bottom:8px}
+.news-date{font-size:11.5px;color:rgba(255,255,255,.35)}
+
+/* ── CAMPUS ── */
+.campus-bg{background:var(--off)}
+.campus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.campus-card{border-radius:18px;overflow:hidden;position:relative;cursor:pointer;transition:.3s;aspect-ratio:4/3}
+.campus-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(11,20,55,.2)}
+.campus-img{width:100%;height:100%;overflow:hidden}
+.campus-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(11,20,55,.88));padding:22px 20px}
+.campus-overlay .ctag{display:inline-block;background:var(--gold);color:var(--navy);font-size:10px;font-weight:800;padding:3px 10px;border-radius:50px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.campus-overlay h3{font-size:16px;color:#fff;font-weight:600;margin-bottom:4px}
+.campus-overlay p{font-size:12px;color:rgba(255,255,255,.6)}
+
+/* ── FACULTY ── */
+.faculty-bg{background:var(--white)}
+.faculty-controls{display:flex;align-items:center;gap:14px;margin-top:40px;flex-wrap:wrap}
+.dept-filter-row{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.fbtn{background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:7px 16px;border-radius:50px;font-size:12.5px;cursor:pointer;transition:.2s;font-weight:500}
+.fbtn.active{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
+.fbtn:hover:not(.active){background:var(--off);border-color:var(--gold)}
+.fsearch{display:flex;align-items:center;gap:8px;background:var(--off);border:1.5px solid var(--border);border-radius:10px;padding:8px 14px;transition:.2s}
+.fsearch:focus-within{border-color:var(--gold)}
+.fsearch input{border:none;outline:none;font-size:13px;background:transparent;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;width:180px}
+.faculty-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:24px}
+.fcard{background:var(--off);border:1.5px solid var(--border);border-radius:16px;padding:22px 16px;text-align:center;transition:.25s;cursor:pointer}
+.fcard:hover{border-color:var(--gold);box-shadow:0 8px 28px rgba(11,20,55,.1);transform:translateY(-4px);background:#fff}
+.fcard-init{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;border:2.5px solid var(--border)}
+.fcard-name{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px;line-height:1.3}
+.fcard-role{font-size:11.5px;color:var(--muted);margin-bottom:7px}
+.fcard-dept{font-size:10.5px;padding:3px 10px;border-radius:50px;font-weight:600}
+.fpagination{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:32px}
+.fpbtn{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:var(--text);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.fpbtn.active{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
+.fpbtn:hover:not(.active){background:var(--off)}
+.fcount{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:right}
+
+/* ── RESEARCH ── */
+.research-bg{background:var(--navy)}
+.research-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.rcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-top:4px solid var(--gold);border-radius:16px;padding:28px;transition:.3s}
+.rcard:hover{background:rgba(255,255,255,.07);transform:translateY(-4px)}
+.rcard-icon{font-size:36px;margin-bottom:14px}
+.rcard h3{font-size:17px;color:#fff;margin-bottom:9px}
+.rcard p{font-size:13.5px;color:rgba(255,255,255,.5);line-height:1.7}
+.rcard-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.rtag{font-size:11px;padding:4px 12px;border-radius:50px;background:rgba(200,149,58,.1);color:var(--gold2);border:1px solid rgba(200,149,58,.25)}
+
+/* ── ADMISSIONS ── */
+.admit-bg{background:var(--off)}
+.admit-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:52px}
+.admit-steps{display:flex;flex-direction:column}
+.astep{display:flex;gap:18px;align-items:flex-start;padding:20px 0;position:relative}
+.astep:not(:last-child)::after{content:'';position:absolute;left:20px;top:56px;width:2px;height:calc(100% - 24px);background:linear-gradient(to bottom,var(--gold),rgba(200,149,58,.1))}
+.astep-num{width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;flex-shrink:0;border:2.5px solid var(--gold)}
+.astep-body h4{font-size:15.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.astep-body p{font-size:13.5px;color:var(--muted);line-height:1.65}
+.admit-form{background:var(--navy);border-radius:22px;padding:38px;position:sticky;top:90px}
+.admit-form h3{font-family:'Playfair Display',serif;font-size:26px;color:#fff;margin-bottom:8px}
+.admit-form .sub{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:28px;line-height:1.6}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.55);margin-bottom:7px;letter-spacing:.5px;text-transform:uppercase}
+.fg input,.fg select{width:100%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1);border-radius:9px;padding:11px 15px;color:#fff;font-size:13.5px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:.2s}
+.fg input:focus,.fg select:focus{border-color:var(--gold2);background:rgba(255,255,255,.1)}
+.fg input::placeholder{color:rgba(255,255,255,.3)}
+.fg select option{background:var(--navy)}
+
+/* ── SUBMIT / CTA BUTTONS ── */
+.admit-submit{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);padding:15px;border-radius:9px;font-weight:700;font-size:15px;border:none;margin-top:8px;transition:all .3s;position:relative;overflow:hidden;letter-spacing:.3px}
+.admit-submit::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold2),#f0c060);opacity:0;transition:.3s}
+.admit-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(200,149,58,.45)}
+.admit-submit:hover::before{opacity:1}
+.admit-submit:active{transform:translateY(0);box-shadow:0 4px 12px rgba(200,149,58,.3)}
+.admit-submit span{position:relative;z-index:1}
+
+/* ── CONTACT ── */
+.contact-bg{background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;margin-top:52px;align-items:start}
+.contact-items{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+.ci{display:flex;gap:16px;align-items:flex-start;padding:18px;background:var(--off);border-radius:14px;border:1.5px solid var(--border);transition:.2s;cursor:pointer}
+.ci:hover{border-color:var(--gold);background:#fff;box-shadow:0 4px 18px rgba(11,20,55,.08)}
+.ci-icon{width:44px;height:44px;background:var(--navy);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.ci-text label{display:block;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px}
+.ci-text span{font-size:14.5px;color:var(--navy);font-weight:600}
+.social-icons{display:flex;gap:10px;margin-top:24px}
+.si{width:42px;height:42px;background:var(--navy);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:all .25s;border:none}
+.si:hover{background:var(--gold);transform:translateY(-3px);box-shadow:0 6px 16px rgba(200,149,58,.35)}
+.si:active{transform:translateY(0)}
+.map-box{background:linear-gradient(135deg,var(--navy2),var(--navy));border-radius:22px;padding:36px;height:100%}
+.map-box h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold2);margin-bottom:24px}
+.map-visual{border-radius:14px;overflow:hidden;height:240px;background:rgba(255,255,255,.04);border:1px solid rgba(200,149,58,.2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;margin-bottom:22px;cursor:pointer;transition:.2s}
+.map-visual:hover{background:rgba(255,255,255,.07);border-color:rgba(200,149,58,.4)}
+.map-visual .micon{font-size:48px}
+.map-visual p{font-size:13px;color:rgba(255,255,255,.45);text-align:center}
+.addr{color:rgba(255,255,255,.65);font-size:14px;line-height:1.9}
+.addr strong{color:var(--gold2)}
+
+/* ── FOOTER ── */
+footer{background:#07101e;padding:60px 5% 0}
+.footer-wrap{max-width:1400px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:52px;padding-bottom:52px;border-bottom:1px solid rgba(255,255,255,.06)}
+.ft-brand p{font-size:13px;color:rgba(255,255,255,.38);margin-top:14px;line-height:1.75;max-width:240px}
+.ft-col h4{font-size:11.5px;color:var(--gold2);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px}
+.ft-col a{display:flex;align-items:center;gap:6px;font-size:13.5px;color:rgba(255,255,255,.48);margin-bottom:11px;transition:all .2s;cursor:pointer;border-radius:6px;padding:3px 6px;margin-left:-6px}
+.ft-col a::before{content:'›';color:var(--gold);opacity:0;transform:translateX(-6px);transition:.2s;font-size:15px;font-weight:700}
+.ft-col a:hover{color:#fff;padding-left:10px}
+.ft-col a:hover::before{opacity:1;transform:translateX(0)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:24px 0;font-size:12.5px;color:rgba(255,255,255,.28);flex-wrap:wrap;gap:8px}
+.footer-bottom a{color:rgba(255,255,255,.4);transition:.2s}
+.footer-bottom a:hover{color:var(--gold2)}
+
+/* Toast notification */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--navy);color:#fff;padding:14px 22px;border-radius:12px;border-left:4px solid var(--gold);font-size:13.5px;font-weight:500;z-index:9999;transform:translateY(80px);opacity:0;transition:all .35s ease;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast .t-icon{margin-right:8px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .nav-search{display:none}
+  .faculty-grid{grid-template-columns:repeat(4,1fr)}
+}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .mobile-nav{display:flex}
+  .about-grid,.chair-inner,.admit-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:36px}
+  .dept-grid,.campus-grid,.research-grid{grid-template-columns:1fr 1fr}
+  .news-grid{grid-template-columns:1fr 1fr}
+  .faculty-grid{grid-template-columns:repeat(3,1fr)}
+  .stats-strip-inner,.place-stats{grid-template-columns:1fr 1fr}
+  .recruiter-grid{grid-template-columns:repeat(3,1fr)}
+  .testi-grid{grid-template-columns:1fr 1fr}
+  .chair-inner{grid-template-columns:1fr}
+  .chair-photo-wrap{max-width:320px;margin:0 auto}
+  .about-imgs{padding-bottom:36px;padding-right:36px}
+  .about-img2{width:160px;height:130px}
+  .about-badge{left:-10px}
+  .section{padding:64px 5%}
+  .hero{height:85vh}
+  .hero-arrow{display:none}
+}
+
+@media(max-width:680px){
+  .dept-grid,.campus-grid,.research-grid{grid-template-columns:1fr}
+  .news-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .recruiter-grid{grid-template-columns:repeat(2,1fr)}
+  .faculty-grid{grid-template-columns:repeat(2,1fr)}
+  .place-stats{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr}
+  .pstat-num{font-size:32px}
+  .section{padding:52px 4%}
+  .hero-content{padding:0 5%}
+  .hero-btns{flex-direction:column}
+  .btn-gold,.btn-ghost{width:100%;justify-content:center}
+  .hero h1{font-size:clamp(32px,9vw,52px)}
+  .admit-form{padding:24px}
+  .vision-mission{grid-template-columns:1fr}
+  .stats-strip-inner{grid-template-columns:1fr 1fr}
+  .chair-quote{font-size:14px}
+}
+
+@media(max-width:420px){
+  .faculty-grid{grid-template-columns:1fr 1fr}
+  .recruiter-grid{grid-template-columns:repeat(2,1fr)}
+  .logo-info .tag{display:none}
+  .stat-num{font-size:30px}
+  .stat-plus{font-size:20px}
+}
+
+.counter{transition:all .3s}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span class="t-icon">✅</span><span id="toastMsg">Action completed!</span></div>
+
+<!-- ANNOUNCE BAR -->
+<div class="announce-bar">
+  <div class="announce-track">
+    <div class="announce-item"><span>🎓</span>Admissions 2025–26 Now Open — Apply Before June 30th</div>
+    <div class="announce-item"><span>📢</span>Synapse TechFest 2025 — Register Now!</div>
+    <div class="announce-item"><span>🏆</span>RIT Ranked #1 in Tamil Nadu for Cybersecurity Research</div>
+    <div class="announce-item"><span>📅</span>End Semester Exams: Nov 15–30, 2025 — Hall Tickets Available</div>
+    <div class="announce-item"><span>💼</span>Google, Amazon &amp; Microsoft Campus Drive — Nov 8th 2025</div>
+    <div class="announce-item"><span>🔬</span>DRDO Research Grant of ₹2.5 Cr Awarded to RIT Cyber Lab</div>
+    <div class="announce-item"><span>🎓</span>Admissions 2025–26 Now Open — Apply Before June 30th</div>
+    <div class="announce-item"><span>📢</span>Synapse TechFest 2025 — Register Now!</div>
+    <div class="announce-item"><span>🏆</span>RIT Ranked #1 in Tamil Nadu for Cybersecurity Research</div>
+    <div class="announce-item"><span>📅</span>End Semester Exams: Nov 15–30, 2025 — Hall Tickets Available</div>
+    <div class="announce-item"><span>💼</span>Google, Amazon &amp; Microsoft Campus Drive — Nov 8th 2025</div>
+    <div class="announce-item"><span>🔬</span>DRDO Research Grant of ₹2.5 Cr Awarded to RIT Cyber Lab</div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-top">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 32 32"><path d="M16 2L3 9v14l13 7 13-7V9L16 2zm0 3.2l9.4 5.1L16 15.4 6.6 10.3 16 5.2zM5 11.9l9.5 5.2v10.3L5 22.2V11.9zm11.5 15.5V17.1l9.5-5.2v10.3l-9.5 5.2z"/></svg>
+      </div>
+      <div class="logo-info">
+        <div class="name">Rindu Institute of Technology</div>
+        <div class="tag">Est. 2005 · NAAC A+ · Excellence in Education</div>
+      </div>
+    </div>
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search courses, faculty…"/>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#departments">Academics</a>
+      <a href="#placements">Placements</a>
+      <a href="#campus">Campus Life</a>
+      <a href="#contact">Contact</a>
+      <a href="#admissions" class="nav-apply">Apply Now</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV DRAWER -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="closeMenu()">🏠 Home</a>
+  <a href="#about" onclick="closeMenu()">🏛️ About RIT</a>
+  <a href="#departments" onclick="closeMenu()">📚 Academics</a>
+  <a href="#placements" onclick="closeMenu()">💼 Placements</a>
+  <a href="#campus" onclick="closeMenu()">🌿 Campus Life</a>
+  <a href="#faculty" onclick="closeMenu()">👨‍🏫 Faculty</a>
+  <a href="#research" onclick="closeMenu()">🔬 Research</a>
+  <a href="#news" onclick="closeMenu()">📰 News & Events</a>
+  <a href="#contact" onclick="closeMenu()">📞 Contact</a>
+  <a href="#admissions" class="m-apply" onclick="closeMenu()">Apply Now →</a>
+</nav>
+
+<!-- HERO SLIDER -->
+<section class="hero" id="home">
+  <div class="slides" id="slides">
+    <div class="slide active">
+      <div class="img-box" style="height:100%">
+        <div class="scene scene-campus"></div>
+        <div class="label"><span class="icon">🏛️</span><span>RIT Main Campus — Tamil Nadu</span></div>
+      </div>
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide">
+      <div class="img-box" style="height:100%">
+        <div class="scene scene-students"></div>
+        <div class="label"><span class="icon">🎓</span><span>Student Life at RIT</span></div>
+      </div>
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide">
+      <div class="img-box" style="height:100%">
+        <div class="scene scene-lab"></div>
+        <div class="label"><span class="icon">🔬</span><span>World-Class Research Labs</span></div>
+      </div>
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide">
+      <div class="img-box" style="height:100%">
+        <div class="scene scene-cyber"></div>
+        <div class="label"><span class="icon">🔐</span><span>Cybersecurity & Red Team Lab</span></div>
+      </div>
+      <div class="slide-overlay"></div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <p>Tamil Nadu's Premier Engineering Institution</p>
+    </div>
+    <h1>Engineer Your<br><em>Future</em> Here</h1>
+    <p class="hero-sub">Where cutting-edge research, world-class faculty, and unstoppable ambition converge. Shape the digital world from Rindu Institute of Technology.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('admissions').scrollIntoView({behavior:'smooth'})">
+        <span>Apply for 2025–26</span>
+        <svg style="width:16px;height:16px;stroke:#0b1437;fill:none;stroke-width:2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('departments').scrollIntoView({behavior:'smooth'})">Explore Programmes</button>
+    </div>
+  </div>
+
+  <button class="hero-arrow arrow-prev" onclick="prevSlide()">&#8249;</button>
+  <button class="hero-arrow arrow-next" onclick="nextSlide()">&#8250;</button>
+
+  <div class="hero-indicators" id="indicators">
+    <button class="indicator active" onclick="goSlide(0)"></button>
+    <button class="indicator" onclick="goSlide(1)"></button>
+    <button class="indicator" onclick="goSlide(2)"></button>
+    <button class="indicator" onclick="goSlide(3)"></button>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-strip-inner">
+    <div class="stat-item">
+      <div class="stat-num"><span class="counter" data-target="12000">0</span><span class="stat-plus">+</span></div>
+      <div class="stat-label">Students Enrolled</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="counter" data-target="120">0</span><span class="stat-plus">+</span></div>
+      <div class="stat-label">Expert Faculty</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="counter" data-target="98">0</span><span class="stat-plus">%</span></div>
+      <div class="stat-label">Placement Rate</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="counter" data-target="250">0</span><span class="stat-plus">+</span></div>
+      <div class="stat-label">Recruiting Companies</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section about-bg" id="about">
+  <div class="section-inner">
+    <div class="sec-label"><span>About RIT</span></div>
+    <h2 class="sec-title">Built for <em>Brilliance</em></h2>
+    <p class="sec-sub">Two decades of transforming bright minds into world-class engineers, researchers, and technology leaders.</p>
+    <div class="about-grid">
+      <div class="about-imgs">
+        <div class="about-img1">
+          <div class="img-box">
+            <div class="scene scene-building"></div>
+            <div class="label"><span class="icon">🏢</span><span>RIT Main Block</span></div>
+          </div>
+        </div>
+        <div class="about-img2">
+          <div class="img-box">
+            <div class="scene scene-campuslife"></div>
+            <div class="label" style="font-size:10px"><span style="font-size:22px">🌿</span><span>Campus</span></div>
+          </div>
+        </div>
+        <div class="about-badge">
+          <div class="nb">20+</div>
+          <div class="nt">Years of Excellence</div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,40px);color:var(--navy);margin-bottom:16px">Shaping Tomorrow's Innovators, Today</h3>
+        <p class="about-para">Founded in 2005, Rindu Institute of Technology stands as a beacon of academic excellence in Tamil Nadu. We blend rigorous technical education with cutting-edge research and industry collaboration to produce graduates who lead in the global technology landscape.</p>
+        <p class="about-para">Our 100-acre green campus features state-of-the-art laboratories, innovation hubs, and a thriving multicultural student community united by a passion for solving real-world problems.</p>
+        <div class="vision-mission">
+          <div class="vm-card">
+            <h4>Vision</h4>
+            <p>To be a globally recognised institution that transforms students into ethical, innovative, and impactful technology leaders.</p>
+          </div>
+          <div class="vm-card">
+            <h4>Mission</h4>
+            <p>Delivering excellence in education, research, and outreach through industry partnerships and a student-first approach.</p>
+          </div>
+        </div>
+        <div class="accred-row">
+          <div class="accred-badge">NAAC A+</div>
+          <div class="accred-badge">NBA Accredited</div>
+          <div class="accred-badge">AICTE Approved</div>
+          <div class="accred-badge">Anna University</div>
+          <div class="accred-badge">ISO 9001:2015</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section class="section dept-bg" id="departments">
+  <div class="section-inner">
+    <div class="sec-label white"><span>Academics</span></div>
+    <h2 class="sec-title white">Departments &amp; Programmes</h2>
+    <p class="sec-sub white">18 cutting-edge departments offering B.E, B.Tech, M.Tech and PhD programmes tailored for the future.</p>
+    <div class="dept-grid">
+      <div class="dept-card" onclick="showToast('Opening Cybersecurity Department page…')">
+        <div class="dept-img"><div class="img-box"><div class="scene scene-dept-cyber"></div><div class="label"><span class="icon">🔐</span><span>Cybersecurity</span></div></div></div>
+        <h3>Cybersecurity &amp; Red Team Operations</h3>
+        <p>Offensive security, penetration testing, digital forensics, threat intelligence and adversarial AI.</p>
+        <div class="dept-link">Explore Dept <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="dept-card" onclick="showToast('Opening AI & ML Department page…')">
+        <div class="dept-img"><div class="img-box"><div class="scene scene-dept-ai"></div><div class="label"><span class="icon">🤖</span><span>Artificial Intelligence</span></div></div></div>
+        <h3>Artificial Intelligence &amp; Machine Learning</h3>
+        <p>Deep learning, NLP, computer vision, reinforcement learning and generative AI systems.</p>
+        <div class="dept-link">Explore Dept <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="dept-card" onclick="showToast('Opening CSE Department page…')">
+        <div class="dept-img"><div class="img-box"><div class="scene scene-dept-cse"></div><div class="label"><span class="icon">💻</span><span>Computer Science</span></div></div></div>
+        <h3>Computer Science &amp; Engineering</h3>
+        <p>Software engineering, cloud computing, distributed systems, algorithms and DevOps practices.</p>
+        <div class="dept-link">Explore Dept <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="dept-card" onclick="showToast('Opening ECE Department page…')">
+        <div class="dept-img"><div class="img-box"><div class="scene scene-dept-ece"></div><div class="label"><span class="icon">📡</span><span>Electronics & Comm.</span></div></div></div>
+        <h3>Electronics &amp; Communication Engg.</h3>
+        <p>VLSI design, embedded systems, 5G wireless, IoT and advanced signal processing.</p>
+        <div class="dept-link">Explore Dept <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="dept-card" onclick="showToast('Opening EEE Department page…')">
+        <div class="dept-img"><div class="img-box"><div class="scene scene-dept-eee"></div><div class="label"><span class="icon">⚡</span><span>Electrical Engineering</span></div></div></div>
+        <h3>Electrical &amp; Electronics Engineering</h3>
+        <p>Power systems, renewable energy, smart grids, electric vehicles and control engineering.</p>
+        <div class="dept-link">Explore Dept <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="dept-card" onclick="showToast('Opening Data Science Department page…')">
+        <div class="dept-img"><div class="img-box"><div class="scene scene-dept-data"></div><div class="label"><span class="icon">📊</span><span>Data Science</span></div></div></div>
+        <h3>Data Science &amp; Business Analytics</h3>
+        <p>Big data platforms, statistical modelling, BI dashboards, data engineering and visualisation.</p>
+        <div class="dept-link">Explore Dept <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAIRMAN -->
+<section class="section chair-bg" id="chairman">
+  <div class="section-inner">
+    <div class="sec-label white"><span>Leadership</span></div>
+    <h2 class="sec-title white">Message from the Chairperson</h2>
+    <div class="chair-inner">
+      <div class="chair-photo-wrap">
+        <div class="chair-photo">
+          <div class="img-box" style="height:440px">
+            <div class="scene scene-chair"></div>
+            <div class="label">
+              <div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,rgba(200,149,58,.4),rgba(200,149,58,.1));border:3px solid rgba(200,149,58,.6);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:36px">👩‍💼</div>
+              <span style="font-size:15px;font-weight:700">Dr. Subasri Aramudhu</span><br/>
+              <span style="font-size:11px;opacity:.7">Ph.D — Cybersecurity</span>
+            </div>
+          </div>
+        </div>
+        <div class="chair-tag-ribbon">Chairperson</div>
+      </div>
+      <div class="chair-info">
+        <div style="font-size:12px;color:var(--gold2);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px">Rindu Institute of Technology</div>
+        <div class="chair-name">Dr. Subasri Aramudhu</div>
+        <div class="chair-pos">Red Team Specialist · Cybersecurity Expert · Visionary Educator</div>
+        <div class="chair-deg"><span>🎓 Ph.D — Cybersecurity &amp; Adversarial AI (Red Teaming)</span></div>
+        <blockquote class="chair-quote">"Our mission is not merely to educate — it is to forge problem-solvers, ethical hackers, resilient innovators, and compassionate leaders who will shape India's digital sovereignty and the security of our interconnected world. At RIT, we don't just teach technology — we ignite the courage to challenge it."</blockquote>
+        <div class="chair-contacts">
+          <div class="cchip" onclick="showToast('Opening email client…')"><div class="cchip-icon">📧</div><span>chairman@rindutech.edu.in</span></div>
+          <div class="cchip" onclick="showToast('Calling 0819081908…')"><div class="cchip-icon">📞</div><span>0819081908</span></div>
+          <div class="cchip" onclick="showToast('Opening LinkedIn profile…')"><div class="cchip-icon">💼</div><span>linkedin.com/in/subasri-aramudhu</span></div>
+          <div class="cchip" onclick="showToast('Opening Twitter/X profile…')"><div class="cchip-icon">🐦</div><span>@subasri_redteam</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACEMENTS -->
+<section class="section place-bg" id="placements">
+  <div class="section-inner">
+    <div class="sec-label"><span>Careers</span></div>
+    <h2 class="sec-title">Placement Excellence</h2>
+    <p class="sec-sub">Our graduates power the world's most innovative companies. Consistently achieving among the highest placement rates in Tamil Nadu.</p>
+    <div class="place-stats">
+      <div class="pstat"><div class="pstat-num"><span class="counter" data-target="98">0</span>%</div><div class="pstat-label">Overall Placement Rate 2024</div></div>
+      <div class="pstat"><div class="pstat-num">₹<span class="counter" data-target="24">0</span>L</div><div class="pstat-label">Highest Package Offered</div></div>
+      <div class="pstat"><div class="pstat-num">₹<span class="counter" data-target="8">0</span>.4L</div><div class="pstat-label">Average CTC 2024</div></div>
+      <div class="pstat"><div class="pstat-num"><span class="counter" data-target="250">0</span>+</div><div class="pstat-label">Recruiting Companies</div></div>
+    </div>
+    <div class="recruiter-label">Our Top Recruiting Partners</div>
+    <div class="recruiter-grid">
+      <div class="recruiter-chip" onclick="showToast('Viewing Google placements…')">Google</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing Microsoft placements…')">Microsoft</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing Amazon placements…')">Amazon</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing TCS placements…')">TCS</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing Infosys placements…')">Infosys</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing Wipro placements…')">Wipro</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing Zoho placements…')">Zoho</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing CrowdStrike placements…')">CrowdStrike</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing Palo Alto placements…')">Palo Alto</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing IBM placements…')">IBM</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing Accenture placements…')">Accenture</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing Deloitte placements…')">Deloitte</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing Cisco placements…')">Cisco</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing Oracle placements…')">Oracle</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing HCL placements…')">HCL Tech</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing Cognizant placements…')">Cognizant</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing Capgemini placements…')">Capgemini</div>
+      <div class="recruiter-chip" onclick="showToast('Viewing PwC placements…')">PwC</div>
+    </div>
+    <div class="testimonials">
+      <div class="sec-label" style="margin-bottom:10px"><span>Student Success Stories</span></div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <p class="testi-text">"RIT's Cybersecurity programme gave me hands-on red team training that no other college offered. I walked into Google's interview with real-world skills and landed the offer. Best decision of my life."</p>
+          <div class="testi-author"><div class="testi-av-init">AK</div><div class="testi-info"><div class="tname">Arun Kumar</div><div class="tcomp">Security Engineer · Google, Bangalore</div></div></div>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">"The faculty at RIT are practitioners, not just professors. My HOD had 12 years of industry experience. The placement cell worked tirelessly to get me my dream role at Microsoft."</p>
+          <div class="testi-author"><div class="testi-av-init">PD</div><div class="testi-info"><div class="tname">Priya Devi</div><div class="tcomp">Software Engineer II · Microsoft, Hyderabad</div></div></div>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">"From Day 1, RIT felt different. Research opportunities, industry mentors, and a Chairman who genuinely cares about every student's future. My ₹22L package is proof of what RIT builds."</p>
+          <div class="testi-author"><div class="testi-av-init">VS</div><div class="testi-info"><div class="tname">Vikram Selvam</div><div class="tcomp">ML Engineer · Amazon, Chennai</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS & EVENTS -->
+<section class="section news-bg" id="news">
+  <div class="section-inner">
+    <div class="sec-label white"><span>News &amp; Events</span></div>
+    <h2 class="sec-title white">Latest from RIT</h2>
+    <div class="news-grid">
+      <div class="news-card" onclick="showToast('Opening Synapse TechFest 2025 page…')">
+        <div class="news-img"><div class="img-box"><div class="scene scene-techfest"></div><div class="label"><span class="icon">🎉</span><span>Synapse TechFest 2025</span></div></div></div>
+        <div class="news-body">
+          <div class="news-cat">Tech Fest</div>
+          <div class="news-title">Synapse 2025 — RIT's Annual Tech &amp; Innovation Festival Opens November 20th</div>
+          <div class="news-date">📅 November 20–22, 2025</div>
+        </div>
+      </div>
+      <div class="news-card" onclick="showToast('Opening DRDO Workshop details…')">
+        <div class="news-img news-img-small"><div class="img-box"><div class="scene scene-workshop"></div><div class="label"><span class="icon">🛡️</span><span>DRDO Workshop</span></div></div></div>
+        <div class="news-body">
+          <div class="news-cat">Workshop</div>
+          <div class="news-title">Advanced Penetration Testing Bootcamp by DRDO Experts</div>
+          <div class="news-date">📅 October 28, 2025</div>
+        </div>
+      </div>
+      <div class="news-card" onclick="showToast('Opening DRDO Grant announcement…')">
+        <div class="news-img news-img-small"><div class="img-box"><div class="scene scene-grant"></div><div class="label"><span class="icon">🏆</span><span>DRDO Research Grant</span></div></div></div>
+        <div class="news-body">
+          <div class="news-cat">Research</div>
+          <div class="news-title">RIT Bags ₹2.5 Crore DRDO Grant for Cyber Defence Research</div>
+          <div class="news-date">📅 October 15, 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUS LIFE -->
+<section class="section campus-bg" id="campus">
+  <div class="section-inner">
+    <div class="sec-label"><span>Experience</span></div>
+    <h2 class="sec-title">Life at Rindu</h2>
+    <p class="sec-sub">Beyond academics — a thriving, vibrant campus culture that builds character, friendships, and memories to last a lifetime.</p>
+    <div class="campus-grid">
+      <div class="campus-card" onclick="showToast('Opening Sports Facilities page…')">
+        <div class="campus-img"><div class="img-box"><div class="scene scene-sports"></div><div class="label"><span class="icon">🏏</span><span>Sports Complex</span></div></div></div>
+        <div class="campus-overlay"><div class="ctag">Sports</div><h3>World-Class Sports Facilities</h3><p>Cricket ground, football field, Olympic pool &amp; indoor courts</p></div>
+      </div>
+      <div class="campus-card" onclick="showToast('Opening Kalakaar Cultural Fest page…')">
+        <div class="campus-img"><div class="img-box"><div class="scene scene-cultural"></div><div class="label"><span class="icon">🎭</span><span>Cultural Fest</span></div></div></div>
+        <div class="campus-overlay"><div class="ctag">Culture</div><h3>Kalakaar Cultural Fest</h3><p>Music, dance, drama &amp; art competitions across 3 days</p></div>
+      </div>
+      <div class="campus-card" onclick="showToast('Opening Innovation Hub page…')">
+        <div class="campus-img"><div class="img-box"><div class="scene scene-innovation"></div><div class="label"><span class="icon">💡</span><span>Innovation Hub</span></div></div></div>
+        <div class="campus-overlay"><div class="ctag">Innovation</div><h3>Startup &amp; Innovation Hub</h3><p>12 incubated startups, seed funding &amp; expert mentors</p></div>
+      </div>
+      <div class="campus-card" onclick="showToast('Opening Digital Library portal…')">
+        <div class="campus-img"><div class="img-box"><div class="scene scene-library"></div><div class="label"><span class="icon">📚</span><span>Digital Library</span></div></div></div>
+        <div class="campus-overlay"><div class="ctag">Library</div><h3>Digital Resource Centre</h3><p>80,000+ volumes · IEEE Access · 24/7 digital library</p></div>
+      </div>
+      <div class="campus-card" onclick="showToast('Opening Food Court menu…')">
+        <div class="campus-img"><div class="img-box"><div class="scene scene-cafeteria"></div><div class="label"><span class="icon">🍽️</span><span>Food Courts</span></div></div></div>
+        <div class="campus-overlay"><div class="ctag">Food</div><h3>Multi-Cuisine Food Courts</h3><p>4 cafeterias · vegetarian, vegan &amp; international options</p></div>
+      </div>
+      <div class="campus-card" onclick="showToast('Opening Hostel Booking page…')">
+        <div class="campus-img"><div class="img-box"><div class="scene scene-hostel"></div><div class="label"><span class="icon">🏠</span><span>Premium Hostels</span></div></div></div>
+        <div class="campus-overlay"><div class="ctag">Hostel</div><h3>Premium Hostel Facilities</h3><p>AC &amp; non-AC rooms · 24/7 WiFi · gym &amp; laundry</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section class="section faculty-bg" id="faculty">
+  <div class="section-inner">
+    <div class="sec-label"><span>Our Team</span></div>
+    <h2 class="sec-title">World-Class Faculty</h2>
+    <p class="sec-sub">120+ distinguished educators, researchers and industry veterans dedicated to your success.</p>
+    <div class="faculty-controls">
+      <div class="dept-filter-row" id="deptFilter"></div>
+      <div class="fsearch">
+        <svg style="width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Search faculty by name…" oninput="filterFaculty()"/>
+      </div>
+    </div>
+    <div class="faculty-grid" id="facultyGrid"></div>
+    <div class="fcount" id="fcount"></div>
+    <div class="fpagination" id="fpag"></div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="section research-bg" id="research">
+  <div class="section-inner">
+    <div class="sec-label white"><span>R&amp;D</span></div>
+    <h2 class="sec-title white">Research &amp; Innovation</h2>
+    <p class="sec-sub white">Funded by DRDO, DST and MNRE — pushing the frontiers of knowledge with 50+ active research projects.</p>
+    <div class="research-grid">
+      <div class="rcard" onclick="showToast('Opening Cyber Defence Lab page…')">
+        <div class="rcard-icon">🔐</div>
+        <h3>Cyber Defence &amp; Red Team Lab</h3>
+        <p>DRDO-funded offensive and defensive security research, malware analysis, threat intelligence, and next-gen SOC design.</p>
+        <div class="rcard-tags"><div class="rtag">DRDO Funded</div><div class="rtag">12 PhD Scholars</div><div class="rtag">3 Patents Filed</div></div>
+      </div>
+      <div class="rcard" onclick="showToast('Opening AI & Autonomous Systems Lab page…')">
+        <div class="rcard-icon">🤖</div>
+        <h3>AI &amp; Autonomous Systems Lab</h3>
+        <p>Research on large language models, autonomous vehicles, reinforcement learning and AI safety — in collaboration with IIT Madras.</p>
+        <div class="rcard-tags"><div class="rtag">DST Grant</div><div class="rtag">18 PhD Scholars</div><div class="rtag">7 Publications</div></div>
+      </div>
+      <div class="rcard" onclick="showToast('Opening Green Energy Lab page…')">
+        <div class="rcard-icon">🌿</div>
+        <h3>Green Energy &amp; Sustainability</h3>
+        <p>Solar microgrid optimisation, battery storage, hydrogen cells and carbon-neutral campus design under MNRE grants.</p>
+        <div class="rcard-tags"><div class="rtag">MNRE Grant</div><div class="rtag">8 PhD Scholars</div><div class="rtag">2 Patents</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section class="section admit-bg" id="admissions">
+  <div class="section-inner">
+    <div class="sec-label"><span>Join Us</span></div>
+    <h2 class="sec-title">Admissions 2025–26</h2>
+    <p class="sec-sub">Applications are open for all undergraduate, postgraduate and doctoral programmes. Limited seats — apply early!</p>
+    <div class="admit-grid">
+      <div class="admit-steps">
+        <div class="astep"><div class="astep-num">1</div><div class="astep-body"><h4>Register Online</h4><p>Fill the application form with basic personal and academic details on our secure portal.</p></div></div>
+        <div class="astep"><div class="astep-num">2</div><div class="astep-body"><h4>Upload Documents</h4><p>Submit 10th &amp; 12th marksheets, community certificate, ID proof and passport photo.</p></div></div>
+        <div class="astep"><div class="astep-num">3</div><div class="astep-body"><h4>TNEA / Direct Counselling</h4><p>Attend state counselling (TNEA/TANCET) or our NRI/Management quota direct admission process.</p></div></div>
+        <div class="astep"><div class="astep-num">4</div><div class="astep-body"><h4>Fee Payment &amp; Confirmation</h4><p>Complete fee payment online and receive your official admission confirmation letter by email.</p></div></div>
+        <div class="astep"><div class="astep-num">5</div><div class="astep-body"><h4>Welcome to RIT!</h4><p>Attend orientation week, collect your ID card, and begin your journey at Rindu Institute of Technology.</p></div></div>
+      </div>
+      <div class="admit-form">
+        <h3>Quick Enquiry</h3>
+        <p class="sub">Our admissions team will reach out within 24 hours of your submission.</p>
+        <div class="fg"><label>Full Name</label><input type="text" id="fname" placeholder="Your full name"/></div>
+        <div class="fg"><label>Mobile Number</label><input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX"/></div>
+        <div class="fg"><label>Email Address</label><input type="email" id="femail" placeholder="you@email.com"/></div>
+        <div class="fg"><label>Programme of Interest</label>
+          <select id="fprog">
+            <option value="">Select Programme</option>
+            <option>B.E Computer Science &amp; Engineering</option>
+            <option>B.Tech Cybersecurity &amp; Red Team Ops</option>
+            <option>B.Tech Artificial Intelligence &amp; ML</option>
+            <option>B.E Electronics &amp; Communication</option>
+            <option>M.Tech Cybersecurity</option>
+            <option>M.Tech AI &amp; Data Science</option>
+            <option>PhD — Research Programme</option>
+          </select>
+        </div>
+        <div class="fg"><label>City</label><input type="text" id="fcity" placeholder="Your city"/></div>
+        <button class="admit-submit" onclick="submitEnquiry()"><span>Submit Enquiry →</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-bg" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="sec-label"><span>Contact Us</span></div>
+        <h2 class="sec-title">We're Here<br>to Help You</h2>
+        <p style="font-size:15px;color:var(--muted);line-height:1.75;max-width:420px">Reach out for admissions, academic queries, research collaborations or campus visits. Our team responds within 24 hours.</p>
+        <div class="contact-items">
+          <div class="ci" onclick="showToast('Calling 0819081908…')"><div class="ci-icon">📞</div><div class="ci-text"><label>Phone</label><span>0819081908 &nbsp;|&nbsp; +91 44 2645 6780</span></div></div>
+          <div class="ci" onclick="showToast('Opening email client…')"><div class="ci-icon">📧</div><div class="ci-text"><label>Email</label><span>info@rindutech.edu.in</span></div></div>
+          <div class="ci" onclick="showToast('Opening Google Maps…')"><div class="ci-icon">📍</div><div class="ci-text"><label>Campus Address</label><span>Rindu Nagar, Tambaram–Vandalur Road, Chennai – 600 048, Tamil Nadu</span></div></div>
+          <div class="ci"><div class="ci-icon">🕐</div><div class="ci-text"><label>Office Hours</label><span>Monday – Saturday: 9:00 AM – 5:00 PM</span></div></div>
+        </div>
+        <div class="social-icons">
+          <button class="si" onclick="showToast('Opening Facebook page…')" title="Facebook">📘</button>
+          <button class="si" onclick="showToast('Opening Instagram page…')" title="Instagram">📸</button>
+          <button class="si" onclick="showToast('Opening LinkedIn page…')" title="LinkedIn">💼</button>
+          <button class="si" onclick="showToast('Opening YouTube channel…')" title="YouTube">▶️</button>
+          <button class="si" onclick="showToast('Opening Twitter/X page…')" title="Twitter">🐦</button>
+        </div>
+      </div>
+      <div class="map-box">
+        <h3>Find Our Campus</h3>
+        <div class="map-visual" onclick="showToast('Opening Google Maps directions…')">
+          <div class="micon">🗺️</div>
+          <p>Rindu Institute of Technology<br/>Tambaram–Vandalur Road, Chennai 600 048</p>
+        </div>
+        <div class="addr">
+          <strong>Main Campus</strong><br/>Rindu Institute of Technology<br/>Rindu Nagar, Tambaram–Vandalur Road<br/>Chennai – 600 048, Tamil Nadu, India<br/><br/>
+          <strong>Nearest Landmarks</strong><br/>
+          2 km from Vandalur Zoo &nbsp;·&nbsp; 500m from Vandalur Railway Station<br/>20 min from Chennai International Airport
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-wrap">
+    <div class="footer-top">
+      <div class="ft-brand">
+        <div class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 32 32"><path d="M16 2L3 9v14l13 7 13-7V9L16 2zm0 3.2l9.4 5.1L16 15.4 6.6 10.3 16 5.2zM5 11.9l9.5 5.2v10.3L5 22.2V11.9zm11.5 15.5V17.1l9.5-5.2v10.3l-9.5 5.2z"/></svg>
+          </div>
+          <div class="logo-info">
+            <div class="name">Rindu Institute of Technology</div>
+            <div class="tag">Est. 2005 · NAAC A+</div>
+          </div>
+        </div>
+        <p>A premier engineering institution shaping the future of technology and innovation since 2005. NAAC A+ · NBA · AICTE Approved · Anna University Affiliated.</p>
+      </div>
+      <div class="ft-col">
+        <h4>Quick Links</h4>
+        <a href="#about">About RIT</a>
+        <a href="#departments">Departments</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#research">Research</a>
+        <a href="#admissions">Admissions</a>
+      </div>
+      <div class="ft-col">
+        <h4>Academics</h4>
+        <a onclick="showToast('Opening B.E / B.Tech programme details…')">B.E / B.Tech</a>
+        <a onclick="showToast('Opening M.E / M.Tech programme details…')">M.E / M.Tech</a>
+        <a onclick="showToast('Opening PhD programme details…')">PhD Programme</a>
+        <a onclick="showToast('Opening Scholarships page…')">Scholarships</a>
+        <a onclick="showToast('Downloading Academic Calendar…')">Academic Calendar</a>
+      </div>
+      <div class="ft-col">
+        <h4>Important</h4>
+        <a onclick="showToast('Opening Anti-Ragging Cell portal…')">Anti-Ragging Cell</a>
+        <a onclick="showToast('Downloading NAAC SSR Report…')">NAAC SSR Report</a>
+        <a onclick="showToast('Opening Grievance Portal…')">Grievance Portal</a>
+        <a onclick="showToast('Opening NIRF Data page…')">NIRF Data</a>
+        <a onclick="showToast('Opening RTI Information page…')">RTI Information</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Rindu Institute of Technology. All rights reserved.</span>
+      <span>
+        <a onclick="showToast('Opening Privacy Policy…')">Privacy Policy</a>
+        &nbsp;·&nbsp;
+        <a onclick="showToast('Opening Terms of Use…')">Terms of Use</a>
+        &nbsp;·&nbsp;
+        <a onclick="showToast('Opening Sitemap…')">Sitemap</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── MOBILE MENU ── */
+function toggleMenu(){
+  const h=document.getElementById('hamburger');
+  const m=document.getElementById('mobileNav');
+  h.classList.toggle('open');
+  m.classList.toggle('open');
+  document.body.style.overflow=m.classList.contains('open')?'hidden':'';
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileNav').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ── TOAST ── */
+let toastTimer;
+function showToast(msg){
+  clearTimeout(toastTimer);
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toast').classList.add('show');
+  toastTimer=setTimeout(()=>document.getElementById('toast').classList.remove('show'),2800);
+}
+
+/* ── FORM SUBMIT ── */
+function submitEnquiry(){
+  const name=document.getElementById('fname').value.trim();
+  const phone=document.getElementById('fphone').value.trim();
+  const email=document.getElementById('femail').value.trim();
+  const prog=document.getElementById('fprog').value;
+  if(!name||!phone||!email||!prog){showToast('⚠️ Please fill all fields before submitting.');return;}
+  showToast('✅ Enquiry submitted! We\'ll contact you within 24 hours.');
+  document.getElementById('fname').value='';
+  document.getElementById('fphone').value='';
+  document.getElementById('femail').value='';
+  document.getElementById('fprog').value='';
+  document.getElementById('fcity').value='';
+}
+
+/* ── SLIDER ── */
+let cur=0;
+const slides=document.querySelectorAll('.slide');
+const inds=document.querySelectorAll('.indicator');
+function showSlide(n){slides[cur].classList.remove('active');inds[cur].classList.remove('active');cur=(n+slides.length)%slides.length;slides[cur].classList.add('active');inds[cur].classList.add('active')}
+function nextSlide(){showSlide(cur+1)}
+function prevSlide(){showSlide(cur-1)}
+function goSlide(n){showSlide(n)}
+setInterval(nextSlide,5000);
+
+/* ── COUNTERS ── */
+function animateCounters(){
+  document.querySelectorAll('.counter').forEach(el=>{
+    const target=+el.dataset.target,duration=2000,step=target/duration*16;
+    let v=0;
+    const t=setInterval(()=>{v=Math.min(v+step,target);el.textContent=Math.floor(v).toLocaleString();if(v>=target)clearInterval(t)},16)
+  })
+}
+let counted=false;
+new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting&&!counted){counted=true;animateCounters()}})},{threshold:.3}).observe(document.querySelector('.stats-strip'));
+
+/* ── FACULTY ── */
+const depts=[
+  {id:'all',label:'All'},
+  {id:'cyber',label:'Cybersecurity',bg:'#0b1437',fg:'#e8b057'},
+  {id:'cse',label:'CSE',bg:'#1e2f6e',fg:'#fff'},
+  {id:'ai',label:'AI & ML',bg:'#185fa5',fg:'#fff'},
+  {id:'ece',label:'ECE',bg:'#1a5c2a',fg:'#fff'},
+  {id:'eee',label:'EEE',bg:'#7a5c00',fg:'#fff'},
+  {id:'civil',label:'Civil',bg:'#5c1a1a',fg:'#fff'},
+  {id:'mech',label:'Mech',bg:'#3a3a3a',fg:'#fff'},
+  {id:'data',label:'Data Science',bg:'#3c2a7a',fg:'#fff'},
+  {id:'cloud',label:'Cloud',bg:'#0a5c4a',fg:'#fff'},
+];
+const fnames=['Arun','Priya','Karthik','Deepa','Suresh','Meena','Rajesh','Kavitha','Vijay','Anitha','Senthil','Lavanya','Mohan','Sangeetha','Balaji','Nithya','Ravi','Shanthi','Ganesh','Pooja','Harish','Rekha','Dinesh','Uma','Prasad','Geetha','Manoj','Saranya','Venkat','Divya','Santhosh','Padmavathi','Naresh','Kiruthika','Selvam','Malathi','Bala','Janani','Ramesh','Hema','Sunil','Vasantha','Anand','Radha','Vikram','Lakshmi','Praveen','Sudha','Arjun','Bharathi','Muthukumar','Revathi','Chandru','Vanitha','Prabhu','Shobha','Kathir','Rani','Durai','Indira'];
+const lnames=['Kumar','Raj','Sundaram','Krishnan','Murthy','Rajan','Natarajan','Pillai','Iyer','Murugan','Selvaraj','Subramanian','Govindasamy','Ramasamy','Venkatesan','Chandran','Ganesan','Balasubramanian','Arumugam','Parthasarathy'];
+const titles=['Prof.','Dr.','Asst. Prof.','Asso. Prof.','Sr. Prof.'];
+const roles=['Professor','Associate Professor','Assistant Professor','Head of Department','Senior Lecturer','Research Coordinator','Academic Dean'];
+const faculty=[];
+for(let i=0;i<120;i++){
+  const d=depts[1+(i%9)];
+  faculty.push({id:i,name:`${titles[i%5]} ${fnames[i%fnames.length]} ${lnames[i%lnames.length]}`,role:roles[i%7],dept:d.id,deptLabel:d.label,bg:d.bg});
+}
+faculty.unshift({id:999,name:'Dr. Subasri Aramudhu',role:'Chairman & Red Team Specialist',dept:'cyber',deptLabel:'Cybersecurity',bg:'#0b1437',isChair:true});
+let page=1,perPage=20,active='all',q='';
+function getF(){return faculty.filter(f=>(active==='all'||f.dept===active)&&(!q||f.name.toLowerCase().includes(q.toLowerCase())))}
+function initials(n){return n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase()}
+function renderF(){
+  const f=getF(),total=f.length,pages=Math.ceil(total/perPage)||1;
+  page=Math.min(page,pages);
+  const sl=f.slice((page-1)*perPage,page*perPage);
+  document.getElementById('facultyGrid').innerHTML=sl.map(m=>`
+    <div class="fcard" onclick="showToast('Opening profile of ${m.name}…')">
+      <div class="fcard-init" style="background:${m.bg};border-color:${m.bg};${m.isChair?'outline:3px solid var(--gold);outline-offset:2px':''}">${initials(m.name)}</div>
+      <div class="fcard-name">${m.name}</div>
+      <div class="fcard-role">${m.role}</div>
+      <div class="fcard-dept" style="background:${m.bg}22;color:${m.bg};border:1px solid ${m.bg}44">${m.deptLabel}</div>
+    </div>`).join('');
+  document.getElementById('fcount').textContent=`Showing ${(page-1)*perPage+1}–${Math.min(page*perPage,total)} of ${total} faculty members`;
+  let ph='';
+  if(pages>1){
+    if(page>1)ph+=`<button class="fpbtn" onclick="gP(${page-1})">‹</button>`;
+    for(let p=1;p<=pages;p++){
+      if(p===1||p===pages||Math.abs(p-page)<=1)ph+=`<button class="fpbtn${p===page?' active':''}" onclick="gP(${p})">${p}</button>`;
+      else if(Math.abs(p-page)===2)ph+=`<span style="color:var(--muted);padding:0 4px">…</span>`;
+    }
+    if(page<pages)ph+=`<button class="fpbtn" onclick="gP(${page+1})">›</button>`;
+  }
+  document.getElementById('fpag').innerHTML=ph;
+}
+function gP(p){page=p;renderF();document.getElementById('faculty').scrollIntoView({behavior:'smooth',block:'start'})}
+function filterFaculty(){q=document.getElementById('searchInput').value;page=1;renderF()}
+function setDept(id){active=id;page=1;renderDeptF();renderF()}
+function renderDeptF(){
+  document.getElementById('deptFilter').innerHTML=depts.map(d=>`<button class="fbtn${d.id===active?' active':''}" onclick="setDept('${d.id}')">${d.label}</button>`).join('');
+}
+renderDeptF();renderF();
+
+/* ── CLOSE MENU ON OUTSIDE CLICK ── */
+document.addEventListener('click',e=>{
+  const menu=document.getElementById('mobileNav');
+  const btn=document.getElementById('hamburger');
+  if(menu.classList.contains('open')&&!menu.contains(e.target)&&!btn.contains(e.target)){closeMenu()}
+});
+</script>
+</body>
+</html>
